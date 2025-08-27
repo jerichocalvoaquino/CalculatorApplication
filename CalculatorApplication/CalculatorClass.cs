@@ -6,30 +6,44 @@ using System.Threading.Tasks;
 
 namespace CalculatorApplication
 {
-    public delegate T Information<T>(T arg1, T arg2);
-    internal class CalculatorClass
-    {
-       
-        public Information<string> info;
+        public delegate T Formula<T>(T txtBoxInput1, T txtBoxInput2);
 
-        private Formula<double> calculateEvent;
-        public event Formula<double> CalculatorEvent
+        internal class CalculatorClass
         {
-            add
+            public Formula<double> info;
+
+            public double GetSum(double txtBoxInput1, double txtBoxInput2)
             {
-                Console.WriteLine("Added the Delegate");
-                CalculateEvent
+                return txtBoxInput1 + txtBoxInput2;
             }
+
+            public double GetDifference(double txtBoxInput1, double txtBoxInput2)
+            {
+                return txtBoxInput1 - txtBoxInput2;
+            }
+
+            public double GetProduct(double txtBoxInput1, double txtBoxInput2)
+            {
+                return txtBoxInput1 * txtBoxInput2;
+            }
+
+            public double GetQuotient(double txtBoxInput1, double txtBoxInput2)
+            {
+
+                return txtBoxInput1 / txtBoxInput2;
+            }
+
+            public event Formula<double> CalculateEvent
+            {
+                add
+                {
+                    Console.WriteLine("Added the Delegate");
                 }
-
-        public static double GetSum (double sum)
-        {
-            return num1 + num2;
+                remove
+                {
+                    Console.WriteLine("Removed the Delegate");
+                }
+            }
         }
-        public static double GetDifference(double sub)
-        {
-            return num1 + num2;
-        }
-
     }
-}
+
